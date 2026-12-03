@@ -241,3 +241,11 @@ ul.products-slider .stocks {
   margin: 0;
   */
 }
+/* Стили для неактивной кнопки в быстром заказе */
+#storequickorder .submit-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #cccccc !important;
+    color: #666 !important;
+    border-color: #999 !important;
+}

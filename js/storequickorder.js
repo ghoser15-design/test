@@ -68,13 +68,42 @@ sdialogCreate = function(p) {
                 if (typeof storequickorder_event_dialog_show == 'function') {
                     storequickorder_event_dialog_show(response, dialog, p);
                 } else {
-                    dialog.appendTo('body');
-                    dialog.show();
+				dialog.appendTo('body');
+                dialog.show();
                 }
-
+                
 				p.el.removeAttr('disabled');
 
 				sCenterDialog(dialog);
+
+                // --- НАЧАЛО НОВОГО КОДА ДЛЯ ЧЕКБОКСА ---
+                var $submitBtn = dialog.find('.submit-button');
+                // Ищем чекбоксы внутри формы контактов
+                var $checkboxes = dialog.find('.wa-form input[type="checkbox"]');
+                
+                if ($checkboxes.length > 0) {
+                    // Принудительно снимаем галочки
+                    $checkboxes.prop('checked', false);
+                    // Блокируем кнопку отправки
+                    $submitBtn.prop('disabled', true);
+                    
+                    // Отслеживаем клик по чекбоксу
+                    $checkboxes.on('change', function() {
+                        var allChecked = true;
+                        $checkboxes.each(function() {
+                            if (!$(this).is(':checked')) {
+                                allChecked = false;
+                                return false;
+                            }
+                        });
+                        // Включаем кнопку только если все чекбоксы отмечены
+                        $submitBtn.prop('disabled', !allChecked);
+                    });
+                } else {
+                    // Если чекбоксов нет (например, отключили в настройках), кнопку разблокируем
+                    $submitBtn.prop('disabled', false);
+                }
+                // --- КОНЕЦ НОВОГО КОДА ---
 				$('#storequickorder').on('click', '.close-button', function() {
 
                     if ($('input[name=storequickorder_result_success]').length) {
