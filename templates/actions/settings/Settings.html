@@ -1,0 +1,883 @@
+<script src="{$wa_app_static_url}plugins/storequickorder/js/colpick.js" type="text/javascript"></script>
+<link rel="stylesheet" href="{$wa_app_static_url}plugins/storequickorder/css/colpick.css" type="text/css"/>
+
+<script type="text/javascript" src="{$wa_url}wa-content/js/jquery-ui/jquery.ui.tabs.min.js"></script>
+
+<link type="text/css" rel="stylesheet" href="{$wa_url}wa-content/js/redactor/redactor.css">
+{*<script src="{$wa_url}wa-content/js/jquery/jquery-1.9.1.min.js"></script>*}
+<script src="{$wa_url}wa-content/js/redactor/redactor.min.js"></script>
+<script src="{$wa_url}wa-content/js/jquery-wa/editor.js"></script>
+
+{$lang = substr($wa->locale(), 0, 2)}
+{if $lang != 'en'}<script src="{$wa_url}wa-content/js/redactor/{$lang}.js"></script>{/if}
+
+
+<link rel="stylesheet" href="{$wa_url}wa-content/js/codemirror/lib/codemirror.css?v={$wa->version()}">
+<script src="{$wa_url}wa-content/js/codemirror/lib/codemirror.js?v={$wa->version()}"></script>
+<script src="{$wa_url}wa-content/js/codemirror/mode/javascript/javascript.js?v={$wa->version()}"></script>
+<script src="{$wa_url}wa-content/js/codemirror/mode/css/css.js?v={$wa->version()}"></script>
+
+<style>
+{literal}
+.picker {
+    margin:0;
+    padding:0;
+    border:0;
+    border:1px solid;
+    width:70px;
+    height:20px;
+    border-right:20px solid green;
+    line-height:20px;
+}
+.field-group .redactor-box {
+#    border: 1px solid rgb(215, 215, 215);
+    margin-bottom: 0px;
+}
+
+.field .value input[type="text"].picker {
+    min-width: 60px;
+    margin: 0;
+    width: 60px;
+}
+
+#more_styles-editor, #additional_script-editor {
+    min-height: 100px;
+}
+.margin_left_10 {
+    margin-left: 10px;
+}
+
+span.field_place_name {
+    font-weight: bold;
+    text-decoration: underline;
+    color: black;
+}
+.redactor-toolbar {
+    height: 32px;
+}
+#description-editor {
+    width: 100%;
+    background-color: white;
+}
+
+
+#storequickorder-tabs {
+    border: none;
+}
+
+#storequickorder-tabs .ui-tabs-panel.ui-widget-content {
+    border: 1px solid #aaaaaa;
+}
+
+
+#storequickorder-tabs ul.ui-tabs-nav.ui-widget-header {
+    background: none;
+    border: none;
+ }
+#storequickorder-tabs li.ui-state-hover,
+#storequickorder-tabs li.ui-state-focus {
+    border-color: #aaaaaa;
+    background: #ffffff
+}
+
+
+#storequickorder-tabs .CodeMirror.CodeMirror-wrap  {
+    border: 1px solid gray;
+}
+
+
+{/literal}
+</style>
+<h1>[`Buy one click`]</h1>
+<div style="width: 100%;" class="fields form">
+
+    <form action="?module=plugins&id=storequickorder&action=save" method="post" id="plugins-settings-form">
+    <div id="storequickorder-tabs">
+        <ul>
+            <li><a href="#storequickorder-tabs-1">[`Settings`]</a></li>
+            <li><a href="#storequickorder-tabs-2">[`Product cart`]</a></li>
+            <li><a href="#storequickorder-tabs-3">[`Shopping cart`]</a></li>
+            <li><a href="#storequickorder-tabs-4">[`Order form`]</a></li>
+        </ul>
+        <div id="storequickorder-tabs-1">
+            <div class="field">
+                <div class="name">
+                    [`Enable plugin`]
+                </div>
+                <div class="value no-shift s-ibutton-checkbox">
+                    <input type="hidden" name="shop_storequickorder[options][status]" value="0">
+                    <ul class="menu-h">
+                        <li><span class="gray" id="s-status-addr-disabled-label">[`Disabled`]</span></li>
+                        <li>
+                            <input {if $settings.status}checked{/if} type="checkbox" id="s-status-addr-status" name="shop_storequickorder[options][status]" value="1">
+                        </li>
+                        <li><span id="s-status-addr-enabled-label">[`Enabled`]</span></li>
+                    </ul>
+                </div>
+            </div>
+
+
+
+            <div class="field-group">
+
+
+
+            </div>
+
+            {$wa->csrf()}
+
+            <div class="field-group">
+                <p>[`Setting goals for Yandex-Metrics`]</p>
+                <div class="field">
+                    <div class="name">
+                        [`Enable sending events in Yandex-Metrics`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][yaCounter_enabled]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-yaCounter_enabled-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.yaCounter_enabled}checked{/if} type="checkbox" id="s-yaCounter_enabled-addr-status" name="shop_storequickorder[options][yaCounter_enabled]" value="1">
+                            </li>
+                            <li><span id="s-yaCounter_enabled-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field field_for_yaCounter_enabled" style='{if !$settings.yaCounter_enabled}display:none;{/if}'>
+                    <div class="name">{* *}
+                        [`ID-counter`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][yaCounter_id]" value="{if isset($settings.yaCounter_id)}{$settings.yaCounter_id}{/if}">
+                    </div>
+                </div>
+                <div class="field field_for_yaCounter_enabled" style='{if !$settings.yaCounter_enabled}display:none;{/if}'>
+                    <div class="name">{* *}
+                        [`Target`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][yaCounter_target_name]" value="{if isset($settings.yaCounter_target_name)}{$settings.yaCounter_target_name}{/if}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- -->
+
+            <div class="field-group">
+                <p>[`Setting goals for Google-Analytics`]</p>
+                <div class="field">
+                    <div class="name">
+                        [`Enable sending events in the Google-Analytics`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][ga_enabled]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-ga_enabled-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.ga_enabled}checked{/if} type="checkbox" id="s-ga_enabled-addr-status" name="shop_storequickorder[options][ga_enabled]" value="1">
+                            </li>
+                            <li><span id="s-ga_enabled-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field field_for_ga_enabled" style='{if !$settings.ga_enabled}display:none;{/if}'>
+                    <div class="name">{* *}
+                        [`ID-counter`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][ga_id]" value="{if isset($settings.ga_id)}{$settings.ga_id}{/if}">
+                    </div>
+                </div>
+                <div class="field field_for_ga_enabled" style='{if !$settings.ga_enabled}display:none;{/if}'>
+                    <div class="name">{* *}
+                        [`Target`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][ga_target_name]" value="{if isset($settings.ga_target_name)}{$settings.ga_target_name}{/if}">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="storequickorder-tabs-2">
+            <div class="field">
+                <div class="name">
+                    <span class="field_place_name">[`Product page`]:</span> [`Display button in a standard location themes`]
+                </div>
+                <div class="value no-shift s-ibutton-checkbox">
+                    <input type="hidden" name="shop_storequickorder[options][butpos_hook]" value="0">
+                    <ul class="menu-h">
+                        <li><span class="gray" id="s-butpos_hook-addr-disabled-label">[`Disabled`]</span></li>
+                        <li>
+                            <input {if $settings.butpos_hook}checked{/if} type="checkbox" id="s-butpos_hook-addr-status" name="shop_storequickorder[options][butpos_hook]" value="1">
+                        </li>
+                        <li><span id="s-butpos_hook-addr-enabled-label">[`Enabled`]</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="hint" style="margin-top: 11px;">
+                [`If option is disabled, to display button must be placed in theme file product.html following code`]: <br/>
+                <b>{'{shopStorequickorderPlugin::product_button()}'|escape:"html"}</b>
+            </p>
+
+
+            <div class="field">
+                <div class="name">
+                    [`The caption on button`]
+                </div>
+                <div class="value">
+                    <input type="text" name="shop_storequickorder[options][button_name]" value="{if $settings.button_name}{$settings.button_name}{/if}">
+                </div>
+            </div>
+            <div class="field-group">
+                <div class="field" >
+                    <div class="name">{* *}
+                        [`The caption on button, when the goods are not available`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][button_name_not_available]" value="{if $settings.button_name}{$settings.button_name_not_available}{/if}">
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="field">
+                <div class="name">
+                    [`Leave the active button to buy in 1 click when the goods are not available`]
+                </div>
+                <div class="value no-shift s-ibutton-checkbox">
+                    <input type="hidden" name="shop_storequickorder[options][always_show_active_button]" value="0">
+                    <ul class="menu-h">
+                        <li><span class="gray" id="s-always_show_active_button-addr-disabled-label">[`Disabled`]</span></li>
+                        <li>
+                            <input {if $settings.always_show_active_button}checked{/if} type="checkbox" id="s-always_show_active_button-addr-status" name="shop_storequickorder[options][always_show_active_button]" value="1">
+                        </li>
+                        <li><span id="s-always_show_active_button-addr-enabled-label">[`Enabled`]</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="field-group">
+                <div class="field">
+                    <div class="name">
+                        [`Button background color`]
+                    </div>
+                    <div class="value">
+                        <input type="text" class="picker" id="button_default_background_color" name="shop_storequickorder[options][button_default_background_color]" value="{if isset($settings.button_default_background_color)}{$settings.button_default_background_color}{/if}">
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Background color of the button when hovered`]
+                    </div>
+                    <div class="value">
+                        <input type="text" class="picker" id="button_hover_background_color" name="shop_storequickorder[options][button_hover_background_color]" value="{if isset($settings.button_hover_background_color)}{$settings.button_hover_background_color}{/if}">
+                    </div>
+                </div><br>
+                <p class="hint">
+                    [`When blank field color is taken from theme options. When entering colors, buttons redefined css property background.`]
+                </p>
+                <div class="field">
+                    <div class="name">
+                        [`Alignment button`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][butpos]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-butpos-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.butpos}checked{/if} type="checkbox" id="s-butpos-addr-status" name="shop_storequickorder[options][butpos]" value="1">
+                            </li>
+                            <li><span id="s-butpos-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field" style='{if !$settings.butpos}display:none;{/if}'>
+                    <div class="name">
+                        [`Select an alignment option`]
+                    </div>
+                    <div class="value">
+                        <select name="shop_storequickorder[options][butpos_align]">
+                            <option {if $settings.butpos_align == 'left'}selected{/if} value="butpos_left">[`Left`]</option>
+                            <option {if $settings.butpos_align == 'center'}selected{/if} value="butpos_center">[`Center`]</option>
+                            <option {if $settings.butpos_align == 'right'}selected{/if} value="butpos_right">[`Right`]</option>
+                        </select>
+                        <p class="hint">[`Select location of the button on site`]</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="name">
+                        [`CSS Button class`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][button_class]" value="{if $settings.button_class}{$settings.button_class}{/if}">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group">
+
+                <div class="field">
+                    <div class="name">
+                        [`Separation basket`]{*Разделение корзины*}
+                        <p class="hint">[`that the contents of the basket are not included in the quick order (by default. Inc.)`]{*чтобы содержимое корзины не включалась в быстрый заказ (по умолч. вкл)*}</p>
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][include_cart]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-include_cart-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.include_cart}checked{/if} type="checkbox" id="s-include_cart-addr-status" name="shop_storequickorder[options][include_cart]" value="1">
+                            </li>
+                            <li><span id="s-include_cart-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="name">
+                    [`Delay when changing product variations, ms`]{*Задержка при смене вариации товара, мс*}
+                </div>
+                <div class="value">
+                    <input type="text" name="shop_storequickorder[options][check_stock_delay]" value="{if $settings.check_stock_delay}{$settings.check_stock_delay}{/if}">
+
+                </div>
+            </div>
+        </div>
+        <div id="storequickorder-tabs-3">   {* !!! *}
+            <div class="field">
+                <div class="name">
+                    <span class="field_place_name">[`Cart page`]:</span> [`Display button in a standard location themes`]
+                </div>
+                <div class="value no-shift s-ibutton-checkbox">
+                    <input type="hidden" name="shop_storequickorder[options][butpos_cart_hook]" value="0">
+                    <ul class="menu-h">
+                        <li><span class="gray" id="s-butpos_cart_hook-addr-disabled-label">[`Disabled`]</span></li>
+                        <li>
+                            <input {if $settings.butpos_cart_hook}checked{/if} type="checkbox" id="s-butpos_cart_hook-addr-status" name="shop_storequickorder[options][butpos_cart_hook]" value="1">
+                        </li>
+                        <li><span id="s-butpos_cart_hook-addr-enabled-label">[`Enabled`]</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="hint" style="margin-top: 11px;">
+                [`If option is disabled, to display button must be placed in theme file cart.html following code`]: <br/>
+                <b>{'{shopStorequickorderPlugin::cart_button()}'|escape:"html"}</b>
+            </p>
+            <div class="field">
+                <div class="name">
+                    [`The caption on button`]
+                </div>
+                <div class="value">
+                    <input type="text" name="shop_storequickorder[options][button_cart_name]" value="{if $settings.button_cart_name}{$settings.button_cart_name}{/if}">
+                </div>
+            </div>
+            {*
+            <div class="field-group">
+                <div class="field" >
+                    <div class="name">
+                        [`The caption on button, when the goods are not available`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][button_cart_name_not_available]" value="{if $settings.button_cart_name}{$settings.button_cart_name_not_available}{/if}">
+                    </div>
+                </div>
+
+
+            </div>*}
+
+            <div class="field-group">
+                <div class="field">
+                    <div class="name">
+                        [`Button background color`]
+                    </div>
+                    <div class="value">
+                        <input type="text" class="picker" id="button_cart_default_background_color" name="shop_storequickorder[options][button_cart_default_background_color]" value="{if isset($settings.button_cart_default_background_color)}{$settings.button_cart_default_background_color}{/if}">
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Background color of the button when hovered`]
+                    </div>
+                    <div class="value">
+                        <input type="text" class="picker" id="button_cart_hover_background_color" name="shop_storequickorder[options][button_cart_hover_background_color]" value="{if isset($settings.button_cart_hover_background_color)}{$settings.button_cart_hover_background_color}{/if}">
+                    </div>
+                </div><br>
+                <p class="hint">
+                    [`When blank field color is taken from theme options. When entering colors, buttons redefined css property background.`]
+                </p>
+                <div class="field">
+                    <div class="name">
+                        [`Alignment button`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][butpos_cart]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-butpos_cart-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.butpos_cart}checked{/if} type="checkbox" id="s-butpos_cart-addr-status" name="shop_storequickorder[options][butpos_cart]" value="1">
+                            </li>
+                            <li><span id="s-butpos_cart-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field" style='{if !$settings.butpos_cart}display:none;{/if}'>
+                    <div class="name">
+                        [`Select an alignment option`]
+                    </div>
+                    <div class="value">
+                        <select name="shop_storequickorder[options][butpos_cart_align]">
+                            <option {if $settings.butpos_cart_align == 'butpos_cart_left'}selected{/if} value="butpos_cart_left">[`Left`]</option>
+                            <option {if $settings.butpos_cart_align == 'butpos_cart_center'}selected{/if} value="butpos_cart_center">[`Center`]</option>
+                            <option {if $settings.butpos_cart_align == 'butpos_cart_right'}selected{/if} value="butpos_cart_right">[`Right`]</option>
+                        </select>
+                        <p class="hint">[`Select location of the button on site`]</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="name">
+                        [`CSS Button class`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][button_cart_class]" value="{if $settings.button_cart_class}{$settings.button_cart_class}{/if}">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="storequickorder-tabs-4">
+
+                <div class="field">
+                    <div class="name">
+                        [`The window title with form`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][window_name]" value="{if $settings.window_name}{$settings.window_name}{/if}">
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Show product image`]
+                        <p class="hint">
+                            [`It is only available for order form from the item card`]
+                        </p>
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][window_display_product_image]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-window_display_product_image-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.window_display_product_image}checked{/if} type="checkbox" id="s-window_display_product_image-addr-status" name="shop_storequickorder[options][window_display_product_image]" value="1">
+                            </li>
+                            <li><span id="s-window_display_product_image-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Image size`]
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][window_display_product_image_size]" value="{if $settings.window_display_product_image_size}{$settings.window_display_product_image_size}{/if}">
+
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Display product name`]
+                        <p class="hint">
+                            [`It is only available for order form from the item card`]
+                        </p>
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][window_display_product_name]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-window_display_product_name-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.window_display_product_name}checked{/if} type="checkbox" id="s-window_display_product_name-addr-status" name="shop_storequickorder[options][window_display_product_name]" value="1">
+                            </li>
+                            <li><span id="s-window_display_product_name-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Description`]
+                        <p class="hint">
+                            [`Additional text in order form`]
+                        </p>
+                    </div>
+                    <div class="value" id="s-product-description">
+                        <div class="wa-editor-core-wrapper s-editor-core-wrapper">
+                            <textarea name="shop_storequickorder[options][window_description]" id="description-editor">{if $settings.window_description}{$settings.window_description}{/if}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Display captcha`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][captcha]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-captcha-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.captcha}checked{/if} type="checkbox" id="s-captcha-addr-status" name="shop_storequickorder[options][captcha]" value="1">
+                            </li>
+                            <li><span id="s-captcha-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="name">
+                        [`Display "Comment" field`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][comment]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-comment-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.comment}checked{/if} type="checkbox" id="s-comment-addr-status" name="shop_storequickorder[options][comment]" value="1">
+                            </li>
+                            <li><span id="s-comment-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+                <div class="field">
+                    <div class="name">
+                        [`Vertical alignment`]
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][window_vert_align]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-window_vert_align-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.window_vert_align}checked{/if} type="checkbox" id="s-window_vert_align-addr-status" name="shop_storequickorder[options][window_vert_align]" value="1">
+                            </li>
+                            <li><span id="s-window_vert_align-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="field ">
+                    <div class="name">
+                        [`Vertical indent order form`], px {* Вертикальный отступ формы заказа *}
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="text" name="shop_storequickorder[options][window_margin_top]" value="{if $settings.window_margin_top}{$settings.window_margin_top}{else}200{/if}">
+
+                    </div>
+                </div>
+                <div class="field" style='{if !$settings.butpos}display:none;{/if}'>
+                    <div class="name">
+                        [`Select an alignment option`]
+                    </div>
+                    <div class="value">
+                        <select name="shop_storequickorder[options][butpos_align]">
+                            <option {if $settings.butpos_align == 'left'}selected{/if} value="butpos_left">[`Left`]</option>
+                            <option {if $settings.butpos_align == 'center'}selected{/if} value="butpos_center">[`Center`]</option>
+                            <option {if $settings.butpos_align == 'right'}selected{/if} value="butpos_right">[`Right`]</option>
+                        </select>
+                        <p class="hint">[`Select location of the button on site`]</p>
+                    </div>
+                </div>
+
+
+
+
+                {*
+                deprecated
+                <div class="field">
+                    <div class="name">
+                        [`Absolute positioning`]
+                        <p class="hint">
+                            [`is used when vertical alignment is off`]
+                        </p>
+                    </div>
+                    <div class="value no-shift s-ibutton-checkbox">
+                        <input type="hidden" name="shop_storequickorder[options][window_style_position_absolute]" value="0">
+                        <ul class="menu-h">
+                            <li><span class="gray" id="s-window_style_position_absolute-addr-disabled-label">[`Disabled`]</span></li>
+                            <li>
+                                <input {if $settings.window_style_position_absolute}checked{/if} type="checkbox" id="s-window_style_position_absolute-addr-status" name="shop_storequickorder[options][window_style_position_absolute]" value="1">
+                            </li>
+                            <li><span id="s-window_style_position_absolute-addr-enabled-label">[`Enabled`]</span></li>
+                        </ul>
+                    </div>
+                </div>
+                *}
+                <div class="field">
+                    <div class="name">
+                        [`The name of the button in the form`]{*Название кнопки в форме*}
+                    </div>
+                    <div class="value">
+                        <input type="text" name="shop_storequickorder[options][window_button_name]" value="{if $settings.window_button_name}{$settings.window_button_name}{/if}">
+                    </div>
+                </div>
+            <div class="field">
+                <div class="name">
+                    [`CSS Button class`]
+                </div>
+                <div class="value">
+                    <input type="text" name="shop_storequickorder[options][window_button_class]" value="{if $settings.window_button_class}{$settings.window_button_class}{/if}">
+
+                </div>
+            </div>
+
+
+
+
+            <div class="field-group">
+                <div class="field">
+                    <div class="name">
+                        [`Additional styles`]
+                        <p class="hint">
+                            [`This code will be inserted in tags`] {"<style></style>"|escape:"html"}
+                        </p>
+                    </div>
+                    <div class="value">
+                        {"<style>"|escape:"html"}<br/>
+                    <textarea class="codemirror-editor" data-codemirror_mode="css" name="shop_storequickorder[options][more_styles]" id="more_styles-editor">{if $settings.more_styles}{$settings.more_styles}{/if}</textarea><br/>
+                    {"</style>"|escape:"html"}
+                    </div>
+                </div>
+                <br/>
+                <div class="field">
+                    <div class="name">
+                        [`Additional scripts`]
+                        <p class="hint">
+                            [`This code will be inserted in tags`] {"<script></script>"|escape:"html"}
+                        </p>
+                    </div>
+                    <div class="value">
+                        {"<script>"|escape:"html"}<br/>
+                    <textarea class="codemirror-editor" data-codemirror_mode="javascript" name="shop_storequickorder[options][additional_script]" id="additional_script-editor">{if $settings.additional_script}{$settings.additional_script}{/if}</textarea><br/>
+                    {"</script>"|escape:"html"}
+                    </div>
+                </div>
+                <p class="hint">
+                    [`Function storequickorder_event_order_created () is called after the successful establishment of the order, and can be used for Yandex-Metrics, <br/> for this you need to uncomment the lines`]:<br/>
+                    <span class="margin_left_10"> yaCounterXXXXXX.reachGoal('TARGET_NAME');</span><br/>
+                    <span class="margin_left_10">return true;</span><br/>
+                    ([`remove the two slashes`] // [`before them`])<br/>
+                    [`about XXXXXXX TARGET_NAME and can be read here`]:<br/>
+                    <a href="http://help.yandex.ru/metrika/objects/reachgoal.xml#reachgoal" target="_blank">http://help.yandex.ru/metrika/objects/reachgoal.xml#reachgoal</a>
+                </p>
+            </div>
+
+
+
+            <!-- -->
+            <div id="field-list-wrapper" class="field">
+                <div class="name">[`List of fields for ordering`]
+                    <p class="hint">
+                        [`Name - the name of the field in the order form`]
+                        <br />
+                        [`Compliance - select the line of fields included in the module Setting -> Checkout -> Contact info`]
+                        <br>
+                        [`Taken from the same order of fields`]
+                    </p>
+                </div>
+                <div class="value no-shift">
+                    <table id="fields" class="zebra">
+                        <tbody>
+                        {if isset($settings.fields)}
+                        {foreach $settings.fields as $field name=f}
+                        <tr>
+                            <td>[`Name`]: <input placeholder="[`Field name`]" value="{$field.name}" type="text" name="shop_storequickorder[options][fields][{$smarty.foreach.f.index}][name]"></td>
+                            <td>[`Compliance`]:
+                                <select name="shop_storequickorder[options][fields][{$smarty.foreach.f.index}][type]">
+                                    {foreach $types as $k => $t}
+                                    <option {if $k == $field.type}selected{/if} value="{$k}">{$t}</option>
+                                    {/foreach}
+                                </select>
+                            </td>
+                            <td><input type="hidden" name="shop_storequickorder[options][fields][{$smarty.foreach.f.index}][required]" value="0"><input {if $field.required}checked{/if} type="checkbox" name="shop_storequickorder[options][fields][{$smarty.foreach.f.index}][required]" value="1"> [`Required field`]</td>
+                            <td><a class="delete-link" onclick="return removeRow(this);" href="#"><i class="icon16 delete"></i>[`Remove field`]</a></td>
+                        </tr>
+                        {$index = $smarty.foreach.f.index}
+                        {/foreach}
+                        {/if}
+                        <tr id="new-template" style="display: none;">
+                            <td>[`Name`]: <input placeholder="[`Field name`]" type="text" disabled name="shop_storequickorder[options][fields][new][name]"></td>
+                            <td>[`Compliance`]:
+                                <select disabled name="shop_storequickorder[options][fields][new][type]">
+                                    {foreach $types as $k => $t}
+                                    <option value="{$k}">{$t}</option>
+                                    {/foreach}
+                                </select>
+                            </td>
+                            <td><input type="hidden" disabled name="shop_storequickorder[options][fields][new][required]" value="0"><input type="checkbox" disabled name="shop_storequickorder[options][fields][new][required]" value="1"> [`Required field`]</td>
+                            <td><a class="delete-link" onclick="return removeRow(this);" href="#"><i class="icon16 delete"></i>[`Remove field`]</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="block">
+                        <a data-max-id="{if isset($index)}{$index}{else}-1{/if}" class="bold add-link" href="#">
+                            <i class="icon16 add"></i> [`Add field`]
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="clear: both"></div>
+        </div>
+
+    </div>
+
+
+
+    <div class="field">
+        <div class="value submit">
+            <input type="submit" class="button green" value="[`Save`]">
+            <span id="plugins-settings-form-status" style="display:none">
+                <i style="vertical-align:middle" class="icon16 yes"></i> [`Saved`]
+            </span>
+        </div>
+    </div>
+    </form>
+</div>
+
+
+<script type="text/javascript">
+    $(function() {
+        $.each($(".codemirror-editor"), function(ind, elem) {
+            var obj = $(elem);
+            var c = CodeMirror.fromTextArea(elem, {
+                mode: obj.data('codemirror_mode'),
+                tabMode: "indent",
+                height: "dynamic",
+                lineWrapping: true,
+                onChange: function(codemir) {
+                    obj.val(codemir.getValue());
+                }
+            });
+            c.refresh();
+        });
+
+
+        $( "#storequickorder-tabs" ).tabs();
+    });
+
+    if ($().redactor !== undefined) {
+         $('#description-editor').redactor();
+    }
+
+
+    $('#description-editor').data('uploadFields', {
+        '_csrf': "{waRequest::cookie('_csrf', '')}"
+    });
+
+    var form = $("#plugins-settings-form");
+    var wrapper = $('#field-list-wrapper');
+    $('.add-link').on('click', function() {
+        var a = this;
+        $(a).attr('data-max-id', parseInt($(a).attr('data-max-id')) + 1);
+        var new_tr = $('#new-template').clone();
+        $('#fields tbody').append(new_tr);
+        new_tr.removeAttr('id').show().find('[name*="[new]"]').each(function() {
+            $(this).removeAttr('disabled');
+            $(this).attr('name', $(this).attr('name').replace('[new]', '[' + $(a).attr('data-max-id') + ']'));
+        });
+        return false;
+    });
+    function removeRow(el) {
+		var a = el;
+        $(a).parent().parent().hide(500, function() {
+            $(this).remove();
+        });
+        return false;
+    }
+
+
+
+    $('#s-butpos-addr-status').on('change', function(){
+        if ($(this).prop("checked")) {
+            $('select[name="shop_storequickorder[options][butpos_align]"]').parent().parent().fadeIn();
+        } else {
+            $('select[name="shop_storequickorder[options][butpos_align]"]').parent().parent().fadeOut();
+
+        }
+    });
+    $('#s-butpos_cart-addr-status').on('change', function(){
+        if ($(this).prop("checked")) {
+            $('select[name="shop_storequickorder[options][butpos_cart_align]"]').parent().parent().fadeIn();
+        } else {
+            $('select[name="shop_storequickorder[options][butpos_cart_align]"]').parent().parent().fadeOut();
+
+        }
+    });
+    $('#s-yaCounter_enabled-addr-status').on('change', function(){
+        if ($(this).prop("checked")) {
+            $('.field_for_yaCounter_enabled').fadeIn();
+        } else {
+            $('.field_for_yaCounter_enabled').fadeOut();
+
+        }
+    });
+    $('#s-ga_enabled-addr-status').on('change', function(){
+        if ($(this).prop("checked")) {
+            $('.field_for_ga_enabled').fadeIn();
+        } else {
+            $('.field_for_ga_enabled').fadeOut();
+
+        }
+    });
+
+
+
+    $('#button_default_background_color, #button_hover_background_color, #button_cart_default_background_color, #button_cart_hover_background_color ').colpick({
+        layout:'hex',
+        submit:0,
+        colorScheme:'dark',
+        onChange:function(hsb,hex,rgb,el,bySetColor) {
+            $(el).css('border-color','#'+hex);
+            // Fill the text box just if the color was set using the picker, and not the colpickSetColor function.
+            if(!bySetColor) $(el).val(hex);
+        }
+    }).keyup(function(){
+        $(this).colpickSetColor(this.value);
+    });
+    $('#button_default_background_color').colpickSetColor($('#button_default_background_color').val());
+    $('#button_hover_background_color').colpickSetColor($('#button_hover_background_color').val());
+
+    $('#button_cart_default_background_color').colpickSetColor($('#button_cart_default_background_color').val());
+    $('#button_cart_hover_background_color').colpickSetColor($('#button_cart_hover_background_color').val());
+
+    (function() {
+        var ibuttons = $('#s-status-addr-status, ' +
+        '#s-window_style_position_absolute-addr-status, ' +
+        '#s-captcha-addr-status,#s-comment-addr-status, ' +
+        '#s-window_vert_align-addr-status, ' +
+        '#s-butpos-addr-status,' +
+        '#s-butpos_cart-addr-status, ' +
+        '#s-butpos_hook-addr-status, ' +
+        '#s-butpos_cart_hook-addr-status,  ' +
+        '#s-always_show_active_button-addr-status, ' +
+        '#s-yaCounter_enabled-addr-status, ' +
+        '#s-ga_enabled-addr-status,  ' +
+        '#s-window_display_product_image-addr-status, ' +
+        '#s-window_display_product_name-addr-status, ' +
+        '#s-include_cart-addr-status');
+        //'#s-preorder_state_enabled-addr-status,' +
+        //'#s-pl_preorder_enabled-addr-status');
+        var wrappers = ibuttons.closest('.field');
+
+        // iButtons enable/disable corresponding addresses
+        ibuttons.iButton( { labelOn : "", labelOff : "", className: 'mini', resizeHandle: false, resizeContainer: false } ).change(function() {
+            var self = $(this);
+            if ($(this).is(':checked')) {
+                self.parents('.value').siblings('.value').show(200);
+            } else {
+                self.parents('.value').siblings('.value').hide(200);
+            }
+        });
+
+
+    })();
+</script>

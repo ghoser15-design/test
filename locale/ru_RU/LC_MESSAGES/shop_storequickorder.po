@@ -1,0 +1,426 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: shop/plugins/storequickorder\n"
+"POT-Creation-Date: 2015-04-08 11:53+0400\n"
+"PO-Revision-Date: \n"
+"Last-Translator: shop/plugins/storequickorder\n"
+"Language-Team: shop/plugins/storequickorder\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+"X-Poedit-SourceCharset: utf-8\n"
+"X-Poedit-Basepath: .\n"
+"Language: ru_RU\n"
+"X-Generator: Poedit 1.7.5\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-1: .\n"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:334
+msgid "Saved"
+msgstr "Сохранено"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:35
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendCartOrder.html:10
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendOrder.html:10
+msgid "Thank you"
+msgstr "Спасибо"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:42
+msgid "Enable plugin"
+msgstr "Включить плагин"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:47
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:89
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:104
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:121
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:141
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:181
+msgid "Disabled"
+msgstr "Выключен"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:51
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:93
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:108
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:125
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:145
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:185
+msgid "Enabled"
+msgstr "Включен"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:57
+msgid "The caption on button"
+msgstr "Надпись на кнопке"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:65
+msgid "The window title with form"
+msgstr "Заголовок окна с формой"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:73
+msgid "Description"
+msgstr "Описание"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:75
+msgid "Additional text in order form"
+msgstr "Дополнительный текст в окне с формой заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:84
+msgid "Display captcha"
+msgstr "Выводить капчу"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:99
+msgid "Display \"Comment\" field"
+msgstr "Выводить поле «Комментарий»"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:116
+msgid "Product page"
+msgstr "В Карточке товара"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:116
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:136
+msgid "Display button in a standard location themes"
+msgstr "Выводить кнопку в стандартном месте темы"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:130
+msgid "If option is disabled, to display button must be placed in theme file product.html following code"
+msgstr "Если опция выключена, то для вывода кнопки нужно разместить в файле темы шаблона product.html следующий код"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:136
+msgid "Cart page"
+msgstr "В Корзине"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:150
+msgid "If option is disabled, to display button must be placed in theme file cart.html following code"
+msgstr "Если опция выключена, то для вывода кнопки нужно разместить в файле темы шаблона cart.html следующий код"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:157
+msgid "Button background color"
+msgstr "Цвет фона кнопки"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:165
+msgid "Background color of the button when hovered"
+msgstr "Цвет фона кнопки при наведении"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:172
+msgid "When blank field color is taken from theme options. When entering colors, buttons redefined css property background."
+msgstr "При незаполненном поле цвет берётся из настроек темы. При вводе цвета, кнопке переопределяется css свойство background."
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:176
+msgid "Alignment button"
+msgstr "Выравнивание кнопки"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:191
+msgid "Select an alignment option"
+msgstr "Выберите вариант выравнивания"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:195
+msgid "Left"
+msgstr "Слева"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:196
+msgid "Center"
+msgstr "По центру"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:197
+msgid "Right"
+msgstr "Справа"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:199
+msgid "Select location of the button on site"
+msgstr "Выберите расположение кнопки на сайте"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:206
+msgid "Additional styles"
+msgstr "Дополнительные стили"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:208
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:222
+msgid "This code will be inserted in tags"
+msgstr "Данный код вставится в тегах"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:220
+msgid "Additional scripts"
+msgstr "Дополнительные скрипты"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:246
+msgid "List of fields for ordering"
+msgstr "Список полей для оформления заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:246
+msgid "Name - the name of the field in the order form"
+msgstr "Название - название поля в форме заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:248
+msgid "Compliance - select the line of fields included in the module Setting -> Checkout -> Contact info"
+msgstr "Соответствие - выберите соответствие из включенных полей в модуле Настройки -> Оформление заказа -> Контактная информация"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:253
+msgid "Taken from the same order of fields"
+msgstr "От туда же берется порядок вывода полей"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:258
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:274
+msgid "Name"
+msgstr "Название"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:260
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:276
+msgid "Compliance"
+msgstr "Соответствие"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:267
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:282
+msgid "Required field"
+msgstr "Обязательное поле"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:271
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:286
+msgid "Remove field"
+msgstr "Удалить поле"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:294
+msgid "Add field"
+msgstr "Добавить поле"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:298
+msgid "Save"
+msgstr "Сохранить"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendCartOrder.html:19
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendOrder.html:19
+msgid "Error"
+msgstr "Ошибка"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendCartOrder.html:35
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendOrder.html:34
+msgid "Comment"
+msgstr "Комментарий"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendCartOrder.html:60
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendOrder.html:60
+msgid "To order"
+msgstr "Заказать"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:235
+msgid "remove the two slashes"
+msgstr "убрав два слеша"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:235
+msgid "before them"
+msgstr "перед ним"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:236
+msgid "about XXXXXXX TARGET_NAME and can be read here"
+msgstr "про XXXXXXX и TARGET_NAME можно почитать здесь"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:57
+msgid "Buy one click"
+msgstr "Купить в один клик"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:59
+msgid "Quick order"
+msgstr "Быстрый заказ"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:67
+msgid "Phone"
+msgstr "Телефон"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:75
+msgid "Style is responsible for the \"To order\" button in the dialog box"
+msgstr "Стиль отвечающий за кнопку \"Заказать\" в диалоговом окне"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:79
+msgid "commented"
+msgstr "закомментирован"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/frontend/FrontendCartOrder.html:11
+msgid "Your order is successfully issued. We will contact you soon. <br /> Number of your order"
+msgstr "Ваш заказ успешно оформлен. Мы свяжемся с Вами в ближайшее время.<br /> Номер Вашего заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:232
+msgid "Function storequickorder_event_order_created () is called after the successful establishment of the order, and can be used for Yandex-Metrics, <br/> for this you need to uncomment the lines"
+msgstr "Функция storequickorder_event_order_created() вызывается после успешного создания заказа, и может использоваться для Яндекс-Метрики,<br/> для этого Вам нужно раскомментировать строчки"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:66
+msgid "Leave the active button to buy in 1 click when the goods are not available"
+msgstr "Оставлять активной кнопку купить в 1 клик, когда товар недоступен"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:81
+msgid "The caption on button, when the goods are not available"
+msgstr "Надпись на кнопке, когда товара нет в наличии"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:208
+msgid "Firstname"
+msgstr "Имя"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:213
+msgid "Lastname"
+msgstr "Фамилия"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:223
+msgid "Email"
+msgstr "Email"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:227
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:260
+msgid "Address"
+msgstr "Адрес"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:232
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:265
+msgid "Street, house, flat"
+msgstr "Улица, дом, квартира"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:238
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:271
+msgid "City"
+msgstr "Город"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:243
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:276
+msgid "Region"
+msgstr "Регион"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:249
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:286
+msgid "Zip"
+msgstr "Индекс"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:255
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:289
+msgid "Country"
+msgstr "Страна"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/actions/shopStorequickorderPluginSettings.action.php:57
+#: /wa-apps/shop/plugins/storequickorder/lib/updates/1429221995.php:21
+msgid "Buy in 1 click"
+msgstr "Купить в 1 клик"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:286
+msgid "Setting goals for Yandex-Metrics"
+msgstr "Настройка цели для Яндекс-Метрики"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:289
+msgid "Enable sending events in Yandex-Metrics"
+msgstr "Включить отправку события в Яндекс-Метрику"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:305
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:342
+msgid "ID-counter"
+msgstr "ID-счётчика"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:313
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:350
+msgid "Target"
+msgstr "Название цели"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:323
+msgid "Setting goals for Google-Analytics"
+msgstr "Настройка цели для Google-Analytics"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:326
+msgid "Enable sending events in the Google-Analytics"
+msgstr "Включить отправку события в Google-Analytics"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/config/plugin.php:5
+msgid "Increases sales conversion online store"
+msgstr "Повышает конверсию продаж интернет магазина"
+
+msgid "Field name"
+msgstr "Название поля"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:379
+msgid "The name of the button in the form"
+msgstr "Название кнопки в форме"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:92
+msgid "Settings"
+msgstr "Общие"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:93
+msgid "Button"
+msgstr "Кнопка"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:94
+msgid "Order form"
+msgstr "Форма заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/config/install.php:39
+msgid "button full-width"
+msgstr "кнопка во всю ширину"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/config/install.php:41
+msgid "Style names of the fields in the dialog box"
+msgstr "Стиль названий полей в диалоговом окне"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/config/install.php:43
+msgid "presses the right name"
+msgstr "прижимает название к праву"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:88
+msgid "Product cart"
+msgstr "Карточка товара"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:89
+msgid "Shopping cart"
+msgstr "Корзина"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:306
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:408
+msgid "Button class"
+msgstr "Класс кнопки"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:428
+msgid "Show product image"
+msgstr "Отображать изображение товара"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:430
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:457
+msgid "It is only available for order form from the item card"
+msgstr "доступно только для формы заказа из карточки товара"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:446
+msgid "Image size"
+msgstr "Размер изображения"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:455
+msgid "Display product name"
+msgstr "Отображать название товара"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:309
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:411
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:529
+msgid "CSS Button class"
+msgstr "CSS Класс кнопки"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:520
+msgid "Vertical alignment"
+msgstr "Вертикальное выравнивание"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:535
+msgid "Absolute positioning"
+msgstr "Абсолютное позиционирование"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:537
+msgid "is used when vertical alignment is off"
+msgstr "используется при выключенном вертикальном выравнивании"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:322
+msgid "Separation basket"
+msgstr "Разделение корзины"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:323
+msgid "that the contents of the basket are not included in the quick order (by default. Inc.)"
+msgstr "чтобы содержимое корзины не включалась в быстрый заказ (по умолч. вкл)"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:340
+msgid "Delay when changing product variations, ms"
+msgstr "Задержка при смене вариации товара, мс"
+
+#: /wa-apps/shop/plugins/storequickorder/templates/actions/settings/Settings.html:577
+msgid "Vertical indent order form"
+msgstr "Вертикальный отступ формы заказа"
+
+#: /wa-apps/shop/plugins/storequickorder/lib/shopStorequickorder.plugin.php:81
+msgid "Preorder"
+msgstr "Под заказ"

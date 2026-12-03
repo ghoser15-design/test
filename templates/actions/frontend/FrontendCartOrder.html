@@ -1,0 +1,75 @@
+<div class="dialog" id="storequickorder" style="display: none">
+	<div class="dialog-background"></div>
+	<div class="dialog-window">
+		<div class="dialog-content">
+			<div class="dialog-content-indent">
+				<i class="close-button icon16 close"></i>
+
+				{if $order_success}
+					<div class="checkout-result success"  data-order-id="{$wa->shop->orderId($order_id)}">
+					    <h1>Спасибо!</h1>
+					    <p>Ваш заказ успешно оформлен. Мы свяжемся с&nbsp;Вами в ближайшее время.<br />
+					    Номер Вашего заказа <strong>{$wa->shop->orderId($order_id)}</strong>.</p>
+                        <input type="hidden" name="storequickorder_result_success" value="{$wa->shop->orderId($order_id)}">
+					</div>
+					<script type="text/javascript">
+					/* <![CDATA[ */
+					var google_conversion_id = 820849295;
+					var google_conversion_label = "JbGqCMCu73sQj9W0hwM";
+					var google_remarketing_only = false;
+					/* ]]> */
+					</script>
+					<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+					</script>
+					<noscript>
+					<div style="display:inline;">
+					<img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/820849295/?label=JbGqCMCu73sQj9W0hwM&amp;guid=ON&amp;script=0"/>
+					</div>
+					</noscript>
+				{else if $order_fail}
+					<div class="checkout-result error">
+					    <h1>[`Error`]!</h1>
+					</div>
+				{else}
+					<h1 class="window-name">{$settings.window_name}</h1>
+					<div class="window-description">
+						{$settings.window_description}
+					</div>
+					<form method="post" action="/storequickorder/cart_order/">
+                        <input type="hidden" name="buy_data" value='{$buy_data}'>
+                        <input type="hidden" name="place" value='frontend_cart'>
+						<div class="wa-form">
+							<input type="hidden" name="try_order" value="1">
+								{$contact_form->html()}
+							{if $settings.comment}
+								<div class="wa-field">
+									<div class="wa-name">
+                                        [`Comment`]
+									</div>
+									<div class="wa-value">
+										<textarea name="comment">{$comment}</textarea>
+									</div>
+								</div>
+							{/if}
+							{if $settings.captcha}
+								<div class="wa-field">
+									<div class="wa-value">
+										{$wa->captcha($captcha_error)}
+										{if $captcha_error}<em class="wa-error-msg">{$captcha_error}</em>{/if}
+									</div>
+								</div>
+							{/if}
+						</div>
+					</form>
+				{/if}
+			</div>
+		</div>
+		
+		<div class="dialog-buttons">
+			<div class="dialog-buttons-gradient">
+				<input class="submit-button {$settings.window_button_class}" type="submit" value="{$settings.window_button_name}">
+			</div>
+		</div>
+
+	</div>
+</div>
