@@ -33,7 +33,6 @@
   opacity: 1;
   overflow: hidden;
   padding: 0 0 60px;
-  /* fix for theme profitbuy*/
   z-index: 9999;
   right: auto;
   bottom: auto;
@@ -60,90 +59,6 @@
   bottom: 10%;
   min-width: 700px;
   min-height: 400px;
-}
-#storequickorder.dialog.width100px .dialog-window {
-  width: 100px;
-  min-width: 100px;
-}
-#storequickorder.dialog.width150px .dialog-window {
-  width: 150px;
-  min-width: 150px;
-}
-#storequickorder.dialog.width200px .dialog-window {
-  width: 200px;
-  min-width: 200px;
-}
-#storequickorder.dialog.width250px .dialog-window {
-  width: 250px;
-  min-width: 250px;
-}
-#storequickorder.dialog.width300px .dialog-window {
-  width: 300px;
-  min-width: 300px;
-}
-#storequickorder.dialog.width350px .dialog-window {
-  width: 350px;
-  min-width: 350px;
-}
-#storequickorder.dialog.width400px .dialog-window {
-  width: 400px;
-  min-width: 400px;
-}
-#storequickorder.dialog.width450px .dialog-window {
-  width: 450px;
-  min-width: 450px;
-}
-#storequickorder.dialog.width500px .dialog-window {
-  width: 500px;
-  min-width: 500px;
-}
-#storequickorder.dialog.width550px .dialog-window {
-  width: 550px;
-  min-width: 550px;
-}
-#storequickorder.dialog.width600px .dialog-window {
-  width: 600px;
-  min-width: 600px;
-}
-#storequickorder.dialog.width650px .dialog-window {
-  width: 650px;
-  min-width: 650px;
-}
-#storequickorder.dialog.height100px .dialog-window {
-  height: 100px;
-  min-height: 100px;
-}
-#storequickorder.dialog.height150px .dialog-window {
-  height: 150px;
-  min-height: 150px;
-}
-#storequickorder.dialog.height200px .dialog-window {
-  height: 200px;
-  min-height: 200px;
-}
-#storequickorder.dialog.height250px .dialog-window {
-  height: 250px;
-  min-height: 250px;
-}
-#storequickorder.dialog.height300px .dialog-window {
-  height: 300px;
-  min-height: 300px;
-}
-#storequickorder.dialog.height350px .dialog-window {
-  height: 350px;
-  min-height: 350px;
-}
-#storequickorder.dialog.height400px .dialog-window {
-  height: 400px;
-  min-height: 400px;
-}
-#storequickorder.dialog.height450px .dialog-window {
-  height: 450px;
-  min-height: 450px;
-}
-#storequickorder.dialog.height500px .dialog-window {
-  height: 500px;
-  min-height: 500px;
 }
 #storequickorder .dialog-buttons {
   position: absolute;
@@ -208,18 +123,10 @@
   max-width: 55px;
   margin-top: 10px;
 }
-/* other */
 #dsvoverview .storequickorder-button {
   display: block;
-  /* temp */
 }
-/* comfortbuy */
 ul.products-slider .stocks {
-  /*
-  height: 0;
-  overflow: hidden;
-  margin: 0;
-  */
 }
 
 /* =========================================
@@ -228,8 +135,8 @@ ul.products-slider .stocks {
 
 /* Активная салатовая кнопка */
 #storequickorder .submit-button:not([disabled]) {
-    background-color: #8BC34A !important; /* Яркий салатовый цвет */
-    background-image: none !important; /* Убираем градиенты темы, если есть */
+    background-color: #8BC34A !important; 
+    background-image: none !important; 
     color: #ffffff !important;
     border: none !important;
     text-shadow: none !important;
@@ -251,5 +158,4 @@ ul.products-slider .stocks {
     opacity: 0.8 !important;
     cursor: not-allowed !important;
     text-shadow: none !important;
-	
 }

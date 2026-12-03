@@ -1,90 +1,77 @@
 <div class="dialog" id="storequickorder" style="display: none">
-    <div class="dialog-background"></div>
-    <div class="dialog-window">
-        <div class="dialog-content">
-            <div class="dialog-content-indent">
-                <i class="close-button icon16 close"></i>
+	<div class="dialog-background"></div>
+	<div class="dialog-window">
+		<div class="dialog-content">
+			<div class="dialog-content-indent">
+				<i class="close-button icon16 close"></i>
 
-                {if $order_success}
-                <div class="checkout-result success" data-order-id="{$wa->shop->orderId($order_id)}">
-                    <h1>Спасибо!</h1>
-                    <p>Ваш заказ успешно оформлен. Мы свяжемся с&nbsp;Вами в ближайшее время.<br />
-                    Номер Вашего заказа <strong>{$wa->shop->orderId($order_id)}</strong>.</p>
-                </div>
-                {else if $order_fail}
-                <div class="checkout-result error">
-                    <h1>[`Error`]!</h1>
-                </div>
-                {else}
-                <h1 class="window-name">{$settings.window_name}</h1>
-                <div class="storequickorder-window-product_info">
-                    {if isset($settings.window_display_product_image_size) && ($settings.window_display_product_image_size != '')}
-                        {$product_image_size = $settings.window_display_product_image_size}
-                    {else}
-                        {$product_image_size = '96x96'}
-                    {/if}
-                    {if $settings.window_display_product_image && !empty($product['image_id'])}
-                        {$wa->shop->productImgHtml($product, $product_image_size, [ 'itemprop' => 'image', 'id' => 'storequickorder-window-product_info-image', 'alt' => $product.name|escape, 'class' => 'storequickorder-window-product_info-image' ])}
-                    {/if}
-                    {if $settings.window_display_product_name}
-                        <span class="storequickorder-window-product_info-name">{$product.name|escape}</span>
-                    {/if}
-                </div>
-
-                <div class="window-description">
-                    {$settings.window_description}
-                </div>
-                <form method="post" action="/storequickorder/order/">
-                    <input type="hidden" name="buy_data" value='{$buy_data}'>
-                    <input type="hidden" name="place" value='product'>
-                    <div class="wa-form">
-                        <input type="hidden" name="try_order" value="1">
-                        {$contact_form->html()}
-                        
-                        <!-- НАШ ЮРИДИЧЕСКИ ПРАВИЛЬНЫЙ ЧЕКБОКС -->
-                        <div class="wa-field custom-legal-agreement" style="margin-top: 15px; margin-bottom: 15px;">
-                            <div class="wa-value">
-                                <label style="display: flex; align-items: flex-start; cursor: pointer;">
-                                    <input type="checkbox" name="agreement" class="custom-agreement-checkbox" value="1" required style="margin-top: 4px; margin-right: 8px; width: auto; height: auto; position: static;">
-                                    <span style="font-size: 13px; line-height: 1.4; color: #333;">
-                                        Нажимая на кнопку, Вы соглашаетесь с <a href="/politika-konfidentsialnosti/" target="_blank" style="color: #2980b9; text-decoration: underline;">Политикой конфиденциальности</a> и даете <a href="/soglasie/" target="_blank" style="color: #2980b9; text-decoration: underline;">согласие на обработку персональных данных</a>
-                                    </span>
-                                </label>
+				{if $order_success}
+					<div class="checkout-result success"  data-order-id="{$wa->shop->orderId($order_id)}">
+					    <h1>Спасибо!</h1>
+					    <p>Ваш заказ успешно оформлен. Мы свяжемся с&nbsp;Вами в ближайшее время.<br />
+					    Номер Вашего заказа <strong>{$wa->shop->orderId($order_id)}</strong>.</p>
+                        <input type="hidden" name="storequickorder_result_success" value="{$wa->shop->orderId($order_id)}">
+					</div>
+				{else if $order_fail}
+					<div class="checkout-result error">
+					    <h1>[`Error`]!</h1>
+					</div>
+				{else}
+					<h1 class="window-name">{$settings.window_name}</h1>
+					<div class="window-description">
+						{$settings.window_description}
+					</div>
+					<form method="post" action="/storequickorder/cart_order/">
+                        <input type="hidden" name="buy_data" value='{$buy_data}'>
+                        <input type="hidden" name="place" value='frontend_cart'>
+						<div class="wa-form">
+							<input type="hidden" name="try_order" value="1">
+							{$contact_form->html()}
+							
+                            <!-- НАШ ЮРИДИЧЕСКИ ПРАВИЛЬНЫЙ ЧЕКБОКС -->
+                            <div class="wa-field custom-legal-agreement" style="margin-top: 15px; margin-bottom: 15px;">
+                                <div class="wa-value">
+                                    <label style="display: flex; align-items: flex-start; cursor: pointer;">
+                                        <input type="checkbox" name="agreement" class="custom-agreement-checkbox" value="1" required style="margin-top: 4px; margin-right: 8px; width: auto; height: auto; position: static;">
+                                        <span style="font-size: 13px; line-height: 1.4; color: #333;">
+                                            Нажимая на кнопку, Вы соглашаетесь с <a href="/politika-konfidentsialnosti/" target="_blank" style="color: #2980b9; text-decoration: underline;">Политикой конфиденциальности</a> и даете <a href="/soglasie/" target="_blank" style="color: #2980b9; text-decoration: underline;">согласие на обработку персональных данных</a>
+                                        </span>
+                                    </label>
+                                </div>
                             </div>
-                        </div>
-                        <!-- КОНЕЦ ЧЕКБОКСА -->
+                            <!-- КОНЕЦ ЧЕКБОКСА -->
 
-                        {if $settings.comment}
-                        <div class="wa-field">
-                            <div class="wa-name">
-                                [`Comment`]
-                            </div>
-                            <div class="wa-value">
-                                <textarea name="comment">{$comment}</textarea>
-                            </div>
-                        </div>
-                        {/if}
-                        {if $settings.captcha}
-                        <div class="wa-field">
-                            <div class="wa-value">
-                                {$wa->captcha($captcha_error)}
-                                {if $captcha_error}<em class="wa-error-msg">{$captcha_error}</em>{/if}
-                            </div>
-                        </div>
-                        {/if}
-                    </div>
-                </form>
-                {/if}
-            </div>
-        </div>
+							{if $settings.comment}
+								<div class="wa-field">
+									<div class="wa-name">
+                                        [`Comment`]
+									</div>
+									<div class="wa-value">
+										<textarea name="comment">{$comment}</textarea>
+									</div>
+								</div>
+							{/if}
+							{if $settings.captcha}
+								<div class="wa-field">
+									<div class="wa-value">
+										{$wa->captcha($captcha_error)}
+										{if $captcha_error}<em class="wa-error-msg">{$captcha_error}</em>{/if}
+									</div>
+								</div>
+							{/if}
+						</div>
+					</form>
+				{/if}
+			</div>
+		</div>
+		
+		<div class="dialog-buttons">
+			<div class="dialog-buttons-gradient">
+				<input class="submit-button {$settings.window_button_class}" type="submit" value="{$settings.window_button_name}" disabled="disabled">
+			</div>
+		</div>
 
-        <div class="dialog-buttons">
-            <div class="dialog-buttons-gradient">
-                <input class="submit-button {$settings.window_button_class}" type="submit" value="{$settings.window_button_name}" disabled="disabled">
-            </div>
-        </div>
-
-    </div>
+	</div>
 </div>
 
 <script>
@@ -94,7 +81,7 @@
 
     var $form = $popup.find('form');
 
-    // 1. Прячем стандартный чекбокс Webasyst, чтобы не было дублей
+    // 1. Прячем стандартный чекбокс Webasyst
     $form.find('.wa-field').each(function() {
         var $field = $(this);
         if ($field.find('input[type="checkbox"]').length > 0 && $field.find('.custom-agreement-checkbox').length === 0) {
@@ -107,8 +94,8 @@
     var $btn = $popup.find('.submit-button');
 
     if ($chk.length) {
-        $chk.prop('checked', false); // Снимаем галочку
-        $btn.prop('disabled', true); // Блокируем кнопку
+        $chk.prop('checked', false);
+        $btn.prop('disabled', true);
 
         $chk.off('change').on('change', function() {
             if ($(this).is(':checked')) {
