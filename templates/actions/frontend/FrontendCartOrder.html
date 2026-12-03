@@ -73,3 +73,40 @@
 
 	</div>
 </div>
+
+<!-- СКРИПТ ДЛЯ ЧЕКБОКСА -->
+<script>
+(function() {
+    var $popup = $('#storequickorder');
+    if (!$popup.length) return;
+
+    var $form = $popup.find('form');
+    var $chk = $form.find('input[type="checkbox"]').first(); 
+    var $btn = $popup.find('.submit-button');
+
+    if ($chk.length) {
+        $chk.prop('checked', false);
+
+        var $label = $chk.closest('label');
+        if ($label.length) {
+            var newText = 'Нажимая на кнопку, Вы соглашаетесь с <a href="/politika-konfidentsialnosti/" target="_blank">Политикой конфиденциальности</a> и даете <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a>';
+            
+            $label.contents().filter(function() {
+                return this.nodeType === 3; 
+            }).remove();
+            
+            $label.append(newText);
+        }
+
+        $btn.prop('disabled', true);
+
+        $chk.off('change').on('change', function() {
+            if ($(this).is(':checked')) {
+                $btn.prop('disabled', false);
+            } else {
+                $btn.prop('disabled', true);
+            }
+        });
+    }
+})();
+</script>

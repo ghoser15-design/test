@@ -20,9 +20,6 @@
         var w = ((ww/2)-(dw/2));
         var h = ((wh/2)-(dh/2));
 
-
-        //*if (($.storequickorder.options.window_style_position_absolute !== undefined) && $.storequickorder.options.window_style_position_absolute) {*/
-
             if (($.storequickorder.options.window_vert_align !== undefined) && $.storequickorder.options.window_vert_align) {
 
                 wdw.css({
@@ -34,17 +31,8 @@
                 wdw.css({
                     'marginLeft': Math.round(w)+'px',
                     'marginTop': $.storequickorder.options.window_margin_top +'px',
-                    //'position': 'absolute'
                 });
             }
-        /*} else {
-            wdw.css({
-                'marginLeft': Math.round(w)+'px',
-                'marginTop': Math.round(h)+'px'
-            });
-        }*/
-
-
     }
 
 sdialogCreate = function(p) {
@@ -76,34 +64,6 @@ sdialogCreate = function(p) {
 
 				sCenterDialog(dialog);
 
-                // --- НАЧАЛО НОВОГО КОДА ДЛЯ ЧЕКБОКСА ---
-                var $submitBtn = dialog.find('.submit-button');
-                // Ищем чекбоксы внутри формы контактов
-                var $checkboxes = dialog.find('.wa-form input[type="checkbox"]');
-                
-                if ($checkboxes.length > 0) {
-                    // Принудительно снимаем галочки
-                    $checkboxes.prop('checked', false);
-                    // Блокируем кнопку отправки
-                    $submitBtn.prop('disabled', true);
-                    
-                    // Отслеживаем клик по чекбоксу
-                    $checkboxes.on('change', function() {
-                        var allChecked = true;
-                        $checkboxes.each(function() {
-                            if (!$(this).is(':checked')) {
-                                allChecked = false;
-                                return false;
-                            }
-                        });
-                        // Включаем кнопку только если все чекбоксы отмечены
-                        $submitBtn.prop('disabled', !allChecked);
-                    });
-                } else {
-                    // Если чекбоксов нет (например, отключили в настройках), кнопку разблокируем
-                    $submitBtn.prop('disabled', false);
-                }
-                // --- КОНЕЦ НОВОГО КОДА ---
 				$('#storequickorder').on('click', '.close-button', function() {
 
                     if ($('input[name=storequickorder_result_success]').length) {
@@ -136,14 +96,13 @@ sdialogCreate = function(p) {
                     if ($('#storequickorder form:first').length) {
 						var form = $('#storequickorder form:first');
                         var place = $(form).find('input[name="place"]').val();
-                        //var act = place === undefined ? 'order' : ( place == 'frontend_cart' ? 'cart_order' : 'order');
                         var act = (place == 'frontend_cart' ? 'cart_order' : 'order');
 
                         $.ajax({
                             url: p.el.attr('data-app-url') + 'storequickorder/' + act + '/',
                             data: $(form).serialize(),
                             type: 'POST',
-                            dataType: 'html', //"JSON",
+                            dataType: 'html',
                             beforeSend: function() {
                                 if (typeof storequickorder_event_dialog_submit_beforesend == 'function') {
                                     storequickorder_event_dialog_submit_beforesend(response, dialog, button);
@@ -151,7 +110,6 @@ sdialogCreate = function(p) {
                                 $(button).attr('disabled', 'disabled');
                             },
                             success: function(r){
-                                // ym(33293955,'reachGoal','ordeplaced_fast');
                                 if (window.yaCounter33293955) {
                                     yaCounter33293955.reachGoal('ordeplaced_fast');
                                 }
@@ -163,16 +121,12 @@ sdialogCreate = function(p) {
                                 $('#storequickorder .dialog-content-indent').replaceWith($(r).find('.dialog-content-indent'));
                                 if ($(r).find('.checkout-result').length) {
 
-                                    // Yandex-Metrics
                                     if (($.storequickorder.options.yaCounter_enabled !== undefined) && ($.storequickorder.options.yaCounter_enabled == true) && ($.storequickorder.options.yaCounter_id !== undefined) && !isNaN(parseInt($.storequickorder.options.yaCounter_id)) && (typeof eval('yaCounter' + $.storequickorder.options.yaCounter_id) == 'object')) {
                                         eval('yaCounter' + $.storequickorder.options.yaCounter_id).reachGoal($.storequickorder.options.yaCounter_target_name);
-                                        //console.log('yaCounter reachGoal !!!');
                                     }
 
-                                    // Google-Analytics
                                     if (($.storequickorder.options.ga_enabled !== undefined) && ($.storequickorder.options.ga_enabled == true) && ($.storequickorder.options.ga_id !== undefined) && (typeof ga == 'function')) {
                                         ga('send', 'event', $.storequickorder.options.ga_target_name, $.storequickorder.options.ga_target_name);
-                                        //console.log('ga send !!!');
                                     }
 
                                     if (typeof storequickorder_event_order_created == 'function') {
@@ -227,7 +181,7 @@ sdialogCreate = function(p) {
     $(function() {
         $.storequickorder = {
             init : 0,
-            is_mobile : true,//false,
+            is_mobile : true,
             options: {},
             check_stock_delay: 100,
             setOptions: function(opts) {
@@ -273,13 +227,12 @@ sdialogCreate = function(p) {
             } else if ((parent_form = $('form.cart-form')) && (parent_form.length == 1)) {
                 return parent_form;
             }
-            return $(); /* заглушка от JS-ных ошибок, вместо false */
-            //element.closest('form')
+            return $(); 
         },
         initProduct: function(params) {
             var self = this;
             if (self.init != 1) {
-                $('#dsvoverview').removeAttr('tabindex'); // for dsv2 delete после выхода ss6.1
+                $('#dsvoverview').removeAttr('tabindex'); 
                 self.init = 1;
             }
             if (typeof params.button_id == 'undefined') {
@@ -300,7 +253,7 @@ sdialogCreate = function(p) {
         initButtonBuyoneclick: function(params) {
             var self = this;
             if (self.init != 1) {
-                $('#dsvoverview').removeAttr('tabindex'); // for dsv2
+                $('#dsvoverview').removeAttr('tabindex'); 
                 self.init = 1;
             }
             if (typeof params.button_id == 'undefined') {
@@ -330,7 +283,6 @@ sdialogCreate = function(p) {
             } else {
                 if (!parent_form.find('[name="product_id"]').length) {
                     but.hide();
-                //self.setVisibilityButton(false,but, parent_form);
                 }
             }
 
@@ -345,7 +297,6 @@ sdialogCreate = function(p) {
 
                 sdialogCreate({
                     url: element.attr('data-app-url') + 'storequickorder/' + ajax_url + '/',
-                    //post: $('form#cart-form').serialize() + '&product_data=1',
                     post: parent_form.serialize() + '&product_data=1',
                     el: element
                 });
@@ -382,7 +333,7 @@ sdialogCreate = function(p) {
             self.checkStock(but, parent_form);
             setTimeout(function() {
                 self.checkStock( but, parent_form);
-            }, self.check_stock_delay); /* fix */
+            }, self.check_stock_delay); 
         },
 
         checkStock : function (but, parent_form) {
@@ -392,7 +343,7 @@ sdialogCreate = function(p) {
 			if (but.data('methodStorageStock') == 'div_stocks') {
 				var fl = false;
                 parent_form.find('div.stocks strong[class^="stock-"]:visible, div.stocks span[class^="stock-"]:visible').each(function(indx, el){
-					if ($(this).hasClass('stock-none')) { /*  || $(this).hasClass('stock-critical') */
+					if ($(this).hasClass('stock-none')) { 
 						av = false;
 					} else {
 						fl = true;
@@ -406,15 +357,10 @@ sdialogCreate = function(p) {
 				skip = false;
 			} else if ((but.data('methodStorageStock') == 'div_stocks_custom') || (but.data('methodStorageStock') == 'default')) {
 				skip = false;
-				//setTimeout(function() {
 					av = self.isEnabledAdd2cart_button(but, parent_form);
-				//}, 500);
 			} else {
-				//unknown method storage stock
 			}
-			//if (!skip) {
                 self.setVisibilityButton(av, but, parent_form);
-			//}
             if (typeof storequickorder_event_check_stock == 'function') {
                 storequickorder_event_check_stock(av, but, parent_form);
             }
@@ -438,7 +384,7 @@ sdialogCreate = function(p) {
                 } else if (parent_form.find('div.stocks span').length) {
                     but.data('methodStorageStock', 'div_stocks');
                     if (!parent_form.find('div.stocks span:visible').length) {
-                        but.data('methodStorageStock', 'div_stocks_custom'); // var 2
+                        but.data('methodStorageStock', 'div_stocks_custom'); 
                     }
                 } else {
                     but.data('methodStorageStock', 'default');
@@ -454,12 +400,10 @@ sdialogCreate = function(p) {
             var but_place = but.data('place');
             if (but_place != 'frontend_cart') {
                 if (vis) {
-                    // rename
                     if (self.options.button_name !== undefined) {
                         but.val(self.options.button_name);
                     }
                 } else {
-                    // rename
                     if (self.options.button_name_not_available !== undefined) {
                         but.val(self.options.button_name_not_available);
                     }
