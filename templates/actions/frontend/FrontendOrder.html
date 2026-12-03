@@ -39,21 +39,10 @@
                     <input type="hidden" name="place" value='product'>
                     <div class="wa-form">
                         <input type="hidden" name="try_order" value="1">
+                        
+                        <!-- СТАНДАРТНЫЙ ЧЕКБОКС WEBASYST -->
                         {$contact_form->html()}
                         
-                        <!-- НАШ ЮРИДИЧЕСКИ ПРАВИЛЬНЫЙ ЧЕКБОКС -->
-                        <div class="wa-field custom-legal-agreement" style="margin-top: 15px; margin-bottom: 15px;">
-                            <div class="wa-value">
-                                <label style="display: flex; align-items: flex-start; cursor: pointer;">
-                                    <input type="checkbox" name="agreement" class="custom-agreement-checkbox" value="1" required style="margin-top: 4px; margin-right: 8px; width: auto; height: auto; position: static;">
-                                    <span style="font-size: 13px; line-height: 1.4; color: #333;">
-                                        Нажимая на кнопку, Вы соглашаетесь с <a href="/politika-konfidentsialnosti/" target="_blank" style="color: #2980b9; text-decoration: underline;">Политикой конфиденциальности</a> и даете <a href="/soglasie/" target="_blank" style="color: #2980b9; text-decoration: underline;">согласие на обработку персональных данных</a>
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-                        <!-- КОНЕЦ ЧЕКБОКСА -->
-
                         {if $settings.comment}
                         <div class="wa-field">
                             <div class="wa-name">
@@ -86,37 +75,3 @@
 
     </div>
 </div>
-
-<script>
-(function() {
-    var $popup = $('#storequickorder');
-    if (!$popup.length) return;
-
-    var $form = $popup.find('form');
-
-    // 1. Прячем стандартный чекбокс Webasyst, чтобы не было дублей
-    $form.find('.wa-field').each(function() {
-        var $field = $(this);
-        if ($field.find('input[type="checkbox"]').length > 0 && $field.find('.custom-agreement-checkbox').length === 0) {
-            $field.hide();
-        }
-    });
-
-    // 2. Управляем нашей кнопкой
-    var $chk = $form.find('.custom-agreement-checkbox');
-    var $btn = $popup.find('.submit-button');
-
-    if ($chk.length) {
-        $chk.prop('checked', false);
-        $btn.prop('disabled', true);
-
-        $chk.off('change').on('change', function() {
-            if ($(this).is(':checked')) {
-                $btn.prop('disabled', false);
-            } else {
-                $btn.prop('disabled', true);
-            }
-        });
-    }
-})();
-</script>

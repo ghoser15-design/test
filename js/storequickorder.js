@@ -445,13 +445,59 @@ sdialogCreate = function(p) {
 		}
     };
 });
-// --- НАДЕЖНЫЙ ОБРАБОТЧИК ЧЕКБОКСА (Делегирование) ---
-$(document).on('change', '#storequickorder .custom-agreement-checkbox', function() {
-    var $btn = $('#storequickorder .submit-button');
-    if ($(this).is(':checked')) {
-        $btn.prop('disabled', false);
-    } else {
+
+// =========================================================
+// СКРИПТ ДЛЯ ОБРАБОТКИ ЧЕКБОКСА (ВЫНЕСЕН ИЗ HTML В JS)
+// =========================================================
+function wcInitQuickOrderCheckbox() {
+    var $popup = jQuery('#storequickorder');
+    if (!$popup.length) return;
+
+    var $form = $popup.find('form');
+    var $chk = $form.find('input[type="checkbox"]').first(); // Ищем стандартный чекбокс
+    var $btn = $popup.find('.submit-button');
+
+    if ($chk.length) {
+        // Снимаем галочку при открытии
+        $chk.prop('checked', false);
+        
+        // Блокируем кнопку
         $btn.prop('disabled', true);
+
+        // Меняем текст на юридически правильный
+        var $label = $chk.closest('label');
+        if ($label.length) {
+            var newText = 'Нажимая на кнопку, Вы соглашаетесь с <a href="/politika-konfidentsialnosti/" target="_blank" style="color: #2980b9; text-decoration: underline;">Политикой конфиденциальности</a> и даете <a href="/soglasie/" target="_blank" style="color: #2980b9; text-decoration: underline;">согласие на обработку персональных данных</a>';
+            
+            // Очищаем старый текст
+            $label.contents().filter(function() {
+                return this.nodeType === 3; 
+            }).remove();
+            
+            // Вставляем новый
+            $label.append(newText);
+        }
+
+        // Следим за кликом
+        $chk.off('change.wcquick').on('change.wcquick', function() {
+            if (jQuery(this).is(':checked')) {
+                $btn.prop('disabled', false);
+            } else {
+                $btn.prop('disabled', true);
+            }
+        });
     }
+}
+
+// Вызываем функцию, как только DOM загрузился
+jQuery(document).ready(function() {
+    // Используем MutationObserver, чтобы поймать момент, когда попап отрисуется на странице
+    var observer = new MutationObserver(function(mutations) {
+        if (jQuery('#storequickorder').length) {
+            wcInitQuickOrderCheckbox();
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
 });
+
 })(jQuery);
