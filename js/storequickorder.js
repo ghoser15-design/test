@@ -445,5 +445,13 @@ sdialogCreate = function(p) {
 		}
     };
 });
-
+// --- НАДЕЖНЫЙ ОБРАБОТЧИК ЧЕКБОКСА (Делегирование) ---
+$(document).on('change', '#storequickorder .custom-agreement-checkbox', function() {
+    var $btn = $('#storequickorder .submit-button');
+    if ($(this).is(':checked')) {
+        $btn.prop('disabled', false);
+    } else {
+        $btn.prop('disabled', true);
+    }
+});
 })(jQuery);
